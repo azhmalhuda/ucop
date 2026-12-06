@@ -2,7 +2,7 @@
 // KONFIGURASI API & SESSION
 // ================================
 
-const API_URL = "[https://script.google.com/macros/s/AKfycbziQHQ4Gd-j8vrWA7ufqEaRgokDTcBhgmGbidNE_MS3Ll_RMXA4CbscUO8opDJ2nEiClA/exec](https://script.google.com/macros/s/AKfycbziQHQ4Gd-j8vrWA7ufqEaRgokDTcBhgmGbidNE_MS3Ll_RMXA4CbscUO8opDJ2nEiClA/exec)";
+const API_URL = "https://script.google.com/macros/s/AKfycbziQHQ4Gd-j8vrWA7ufqEaRgokDTcBhgmGbidNE_MS3Ll_RMXA4CbscUO8opDJ2nEiClA/exec";
 const TOKEN_KEY = "bakolipon_admin_token";
 
 let daftarHP = [];
@@ -126,7 +126,6 @@ function formatRupiah(angka) {
   }).format(Number(angka) || 0);
 }
 
-// Terapkan auto-format ribuan pada semua input .rupiah-input
 document.querySelectorAll(".rupiah-input").forEach((input) => {
   input.addEventListener("input", () => {
     const nilai = parseAngkaRupiah(input.value);
@@ -134,7 +133,6 @@ document.querySelectorAll(".rupiah-input").forEach((input) => {
   });
 });
 
-// Event delegation untuk tombol pintas nominal (+50 rb, +100 rb, Reset, dll.)
 document.addEventListener("click", (event) => {
   const tombolChip = event.target.closest(".quick-chips button");
   if (!tombolChip) return;
@@ -674,8 +672,8 @@ function renderStokHP() {
 
   stokContainer.innerHTML = stokTersedia
     .map((hp) => {
-      const fotoURL = `[https://drive.google.com/thumbnail?id=$](https://drive.google.com/thumbnail?id=$){encodeURIComponent(hp.fotoID)}&sz=w1000`;
-      const fotoFullURL = `[https://drive.google.com/thumbnail?id=$](https://drive.google.com/thumbnail?id=$){encodeURIComponent(hp.fotoID)}&sz=w1600`;
+      const fotoURL = `https://drive.google.com/thumbnail?id=${encodeURIComponent(hp.fotoID)}&sz=w1000`;
+      const fotoFullURL = `https://drive.google.com/thumbnail?id=${encodeURIComponent(hp.fotoID)}&sz=w1600`;
       const namaAman = escapeHTML(hp.namaHP);
       const idAman = escapeHTML(hp.id);
       const umur = hitungInfoUmurStok(hp.tanggalMasuk);
@@ -956,8 +954,8 @@ function renderHistoryHP() {
 
   historyContainer.innerHTML = daftarTerjual
     .map((hp) => {
-      const fotoURL = `[https://drive.google.com/thumbnail?id=$](https://drive.google.com/thumbnail?id=$){encodeURIComponent(hp.fotoID)}&sz=w1000`;
-      const fotoFullURL = `[https://drive.google.com/thumbnail?id=$](https://drive.google.com/thumbnail?id=$){encodeURIComponent(hp.fotoID)}&sz=w1600`;
+      const fotoURL = `https://drive.google.com/thumbnail?id=${encodeURIComponent(hp.fotoID)}&sz=w1000`;
+      const fotoFullURL = `https://drive.google.com/thumbnail?id=${encodeURIComponent(hp.fotoID)}&sz=w1600`;
       const namaAman = escapeHTML(hp.namaHP);
       const tanggal = formatTanggal(hp.tanggalTerjual);
       const untung = Number(hp.keuntungan) || 0;
@@ -1254,7 +1252,7 @@ async function prosesFotoEditBaru(file) {
     const hasil = await kompresGambar(file);
     editFotoKompresBaru = hasil;
     editFotoImg.src = hasil.dataUrl;
-    editFotoStatus.textContent = `Foto baru siap (${hasil.ukuranKB} KB) — aktif setelah Tahap B`;
+    editFotoStatus.textContent = `Foto baru siap (${hasil.ukuranKB} KB) — klik Simpan Perubahan`;
   } catch (err) {
     editFotoKompresBaru = null;
     editFotoStatus.textContent = "Gagal memproses foto baru";
@@ -1282,7 +1280,7 @@ function bukaEditHP(hp) {
   document.getElementById("editIdHP").value = hp.id;
   document.getElementById("editNamaHP").value = hp.namaHP;
 
-  editFotoImg.src = `[https://drive.google.com/thumbnail?id=$](https://drive.google.com/thumbnail?id=$){encodeURIComponent(hp.fotoID)}&sz=w400`;
+  editFotoImg.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(hp.fotoID)}&sz=w400`;
   editFotoStatus.textContent = "Menggunakan foto tersimpan saat ini";
 
   document.getElementById("editHargaBeli").value = formatRibuan(hp.hargaBeli);
@@ -1386,7 +1384,6 @@ formEditHP.addEventListener("submit", async function (event) {
   }
 });
 
-// Tombol Hapus Unit (Membutuhkan Tahap B di Code.gs)
 document.getElementById("btnHapusHP").addEventListener("click", async function () {
   const idHP = document.getElementById("editIdHP").value;
   const namaHP = document.getElementById("editNamaHP").value.trim();
