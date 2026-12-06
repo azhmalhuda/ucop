@@ -13,8 +13,10 @@
   --text-dark: #132238;
   --text-muted: #526784;
   --white: #ffffff;
-  --font-main: 'Cambria', 'Caladea', Georgia, serif;
+  --font-main: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
+
+
 
 * {
   margin: 0;
@@ -2041,4 +2043,109 @@ tbody tr:hover {
     min-height: 74px;
     flex-direction: row;
   }
+}
+
+/* =================================
+   HIRARKI VISUAL FORM TAMBAH HP
+================================= */
+
+.form-section-block {
+  background: #f8fbff;
+  border: 1px solid var(--blue-tint-border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.section-step-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--blue-primary);
+  margin-bottom: 14px;
+}
+
+.section-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--blue-primary);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+/* Input Utama (Harga Beli) lebih menonjol */
+.primary-price-input .currency-input-wrap input.rupiah-input {
+  background: var(--white);
+  font-size: 20px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border-width: 1.5px;
+  border-color: #93c5fd;
+}
+
+/* Quick Chips lebih halus agar tidak ramai */
+.quick-chips button {
+  border: none;
+  background: #e2ecf9;
+  color: var(--navy-mid);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quick-chips button.chip-reset {
+  background: transparent;
+  color: var(--text-muted);
+  text-decoration: underline;
+}
+
+/* Focal Point: Estimasi Total HPP Kontras */
+.hpp-box {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, #153566 100%);
+  border: none;
+  padding: 18px 20px;
+  box-shadow: 0 10px 24px rgba(11, 29, 58, 0.22);
+}
+
+.hpp-box span {
+  color: #cbd5e1;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.hpp-box strong {
+  color: #38bdf8;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+/* Area Foto lebih ringkas sebelum foto dipilih */
+.foto-button {
+  min-height: 64px;
+  flex-direction: row;
+  padding: 12px 14px;
+  background: var(--white);
+}
+
+.foto-button svg {
+  width: 21px;
+  height: 21px;
+}
+
+.foto-preview {
+  height: 150px;
+  margin-bottom: 0;
+  background: var(--white);
+}
+
+.foto-preview:has(img) {
+  height: 250px;
 }
