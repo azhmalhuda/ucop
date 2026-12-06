@@ -302,7 +302,13 @@ formLogin.addEventListener("submit", async (event) => {
       })
     });
 
-    const hasil = await response.json();
+    const teksRespon = await response.text();
+    let hasil;
+    try {
+      hasil = JSON.parse(teksRespon);
+    } catch (_) {
+      throw new Error("Server Apps Script mengembalikan HTML. Periksa API_URL dan izin akses 'Siapa saja' pada deployment.");
+    }
 
     if (hasil.sukses && hasil.token) {
       simpanToken(hasil.token);
@@ -316,7 +322,9 @@ formLogin.addEventListener("submit", async (event) => {
     }
   } catch (error) {
     console.error("Error login:", error);
-    loginError.textContent = "Gagal terhubung ke server. Periksa koneksi internet.";
+    loginError.textContent = error.message.includes("Failed to fetch")
+      ? "Gagal terhubung ke server. Periksa koneksi internet."
+      : error.message;
     loginError.classList.remove("hidden");
   } finally {
     btnLogin.disabled = false;
