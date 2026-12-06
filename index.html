@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Bakul Apple</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =================================
+       NOTIFIKASI TOAST
+  ================================= -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- =================================
+       LAYAR LOGIN ADMIN
+  ================================= -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="logo.png" alt="Logo Bakul Apple">
+      </div>
+
+      <h2>Admin Bakul Apple</h2>
+      <p>Masukkan kata sandi untuk mengelola stok &amp; penjualan</p>
+
+      <form id="formLogin" class="login-form">
+        <div class="password-wrapper">
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Kata sandi admin"
+            autocomplete="current-password"
+            required
+          >
+          <button type="button" id="togglePasswordBtn" class="toggle-password" aria-label="Tampilkan sandi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <div id="loginError" class="login-error hidden"></div>
+
+        <button type="submit" id="btnLogin" class="primary-button login-submit">
+          <span>Masuk ke Panel</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================
+       APLIKASI UTAMA
+  ================================= -->
+  <div id="appWrapper" class="app-wrapper hidden">
+
+    <!-- HEADER MOBILE -->
+    <header class="mobile-header">
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Buka navigasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="mobile-title">Bakul Apple</span>
+
+      <button type="button" id="btnLogoutMobile" class="mobile-logout-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        <span>Keluar</span>
+      </button>
+    </header>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="logo">
+          <div class="logo-icon">
+            <img src="logo.png" alt="Logo Bakul Apple">
+          </div>
+          <div>
+            <h2>Bakul Apple</h2>
+            <p>Panel Admin Stok</p>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <button type="button" class="menu-item active" data-page="dashboard">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </span>
+            <span class="menu-text">Dashboard</span>
+          </button>
+
+          <button type="button" class="menu-item" data-page="stok">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </span>
+            <span class="menu-text">Stok HP</span>
+          </button>
+
+          <button type="button" class="menu-item" data-page="tambah">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </span>
+            <span class="menu-text">Tambah HP</span>
+          </button>
+
+          <button type="button" class="menu-item" data-page="history">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <span class="menu-text">History Penjualan</span>
+          </button>
+
+          <button type="button" class="menu-item" data-page="rekap">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </span>
+            <span class="menu-text">Rekap Bulanan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btnLogoutSidebar" class="logout-sidebar-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+      <!-- HEADER HALAMAN -->
+      <header class="header">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageDescription">Ringkasan bisnis jual beli HP</p>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btnRefreshData" class="refresh-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
+
+          <div class="admin-profile">
+            <span class="profile-icon">D</span>
+            <span>Daniyal</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- =================================
+           HALAMAN 1: DASHBOARD
+      ================================= -->
+      <section id="dashboard" class="page active-page">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="card-badge-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </span>
+            <div>
+              <p>Stok Tersedia</p>
+              <h2 id="totalStok">0 Unit</h2>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <span class="card-badge-icon azure">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </span>
+            <div>
+              <p>Total Modal Stok</p>
+              <h2 id="modalStok">Rp0</h2>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <span class="card-badge-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </span>
+            <div>
+              <p>Terjual Bulan Ini</p>
+              <h2 id="terjualBulanIni">0 Unit</h2>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <span class="card-badge-icon slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </span>
+            <div>
+              <p>Laba Bulan Ini</p>
+              <h2 id="keuntunganBulanIni">Rp0</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRAFIK PERFORMA KEUNTUNGAN BULANAN -->
+        <div class="content-card chart-card">
+          <div class="chart-card-header">
+            <div class="chart-title-wrap">
+              <span class="chart-header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </span>
+              <div>
+                <h2>Tren Keuntungan Bulanan</h2>
+                <p id="chartRangeSubtitle">Performa laba bersih dari awal penjualan hingga sekarang</p>
+              </div>
+            </div>
+
+            <div class="chart-meta-pills">
+              <div class="chart-total-pill">
+                <span>Akumulasi Laba</span>
+                <strong id="chartTotalSemuaLaba">Rp0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="chartEmptyState" class="chart-empty hidden">
+            <p>Belum ada riwayat penjualan untuk ditampilkan ke grafik bulanan.</p>
+          </div>
+
+          <div id="chartOuterWrap" class="chart-outer-wrap">
+            <div id="chartTooltip" class="chart-tooltip hidden"></div>
+            <div id="chartScrollWrapper" class="chart-scroll-wrapper">
+              <div id="profitChartCanvas" class="profit-chart-canvas"></div>
+            </div>
+            <div class="chart-scroll-hint">
+              <span>Geser grafik ke kiri / kanan untuk melihat riwayat bulan lainnya</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================
+           HALAMAN 2: STOK HP
+      ================================= -->
+      <section id="stok" class="page">
+        <div class="page-action">
+          <div>
+            <h2>Daftar Stok Tersedia</h2>
+            <p>Klik foto untuk perbesar, edit rincian biaya, atau tandai terjual</p>
+          </div>
+
+          <button type="button" id="goTambah" class="primary-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Tambah HP</span>
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchStok" class="search-input" placeholder="Cari nama atau seri HP...">
+          </div>
+
+          <select id="sortStok" class="sort-select">
+            <option value="terbaru">Urutkan: Terbaru</option>
+            <option value="terlama">Urutkan: Terlama</option>
+            <option value="hpp_tinggi">HPP: Tertinggi</option>
+            <option value="hpp_rendah">HPP: Terendah</option>
+          </select>
+        </div>
+
+        <div id="stokContainer" class="product-grid"></div>
+      </section>
+
+      <!-- =================================
+           HALAMAN 3: TAMBAH HP
+      ================================= -->
+      <section id="tambah" class="page">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>Tambah Unit HP Baru</h2>
+            <p>Isi data unit beserta rincian modal pembelian dan perbaikan</p>
+          </div>
+
+          <form id="formTambahHP">
+            <!-- BLOK 1: IDENTITAS UNIT -->
+            <div class="form-section-block">
+              <div class="section-step-title">
+                <span class="section-step-num">1</span>
+                <span>Identitas Unit</span>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="namaHP">Nama / Seri HP</label>
+                <input
+                  type="text"
+                  id="namaHP"
+                  placeholder="Contoh: iPhone 13 Pro 128GB Sierra Blue"
+                  required
+                >
+              </div>
+            </div>
+
+            <!-- BLOK 2: RINCIAN MODAL & HPP -->
+            <div class="form-section-block">
+              <div class="section-step-title">
+                <span class="section-step-num">2</span>
+                <span>Rincian Modal</span>
+              </div>
+
+              <div class="form-group primary-price-input">
+                <label for="hargaBeli">Harga Beli Unit</label>
+                <div class="currency-input-wrap">
+                  <span class="currency-prefix">Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="hargaBeli"
+                    class="rupiah-input"
+                    placeholder="0"
+                    autocomplete="off"
+                    required
+                  >
+                </div>
+                <div class="quick-chips" data-target="hargaBeli">
+                  <button type="button" data-add="100000">+100 rb</button>
+                  <button type="button" data-add="500000">+500 rb</button>
+                  <button type="button" data-add="1000000">+1 jt</button>
+                  <button type="button" data-add="5000000">+5 jt</button>
+                  <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="biayaReparasi">Biaya Reparasi <small style="color:var(--text-muted);font-weight:normal;">(Opsional)</small></label>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix">Rp</span>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      id="biayaReparasi"
+                      class="rupiah-input"
+                      placeholder="0"
+                      autocomplete="off"
+                    >
+                  </div>
+                  <div class="quick-chips" data-target="biayaReparasi">
+                    <button type="button" data-add="50000">+50 rb</button>
+                    <button type="button" data-add="100000">+100 rb</button>
+                    <button type="button" data-add="250000">+250 rb</button>
+                    <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="biayaLain">Biaya Lain-lain <small style="color:var(--text-muted);font-weight:normal;">(Opsional)</small></label>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix">Rp</span>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      id="biayaLain"
+                      class="rupiah-input"
+                      placeholder="0"
+                      autocomplete="off"
+                    >
+                  </div>
+                  <div class="quick-chips" data-target="biayaLain">
+                    <button type="button" data-add="25000">+25 rb</button>
+                    <button type="button" data-add="50000">+50 rb</button>
+                    <button type="button" data-add="100000">+100 rb</button>
+                    <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hpp-box" style="margin-bottom: 0;">
+                <span>Estimasi Total HPP</span>
+                <strong id="totalHPP">Rp0</strong>
+              </div>
+            </div>
+
+            <!-- BLOK 3: DOKUMENTASI FOTO -->
+            <div class="form-section-block">
+              <div class="section-step-title">
+                <span class="section-step-num">3</span>
+                <span>Dokumentasi Foto</span>
+              </div>
+
+              <div class="form-group">
+                <input type="file" id="kameraHP" accept="image/*" capture="environment" class="hidden">
+                <input type="file" id="fotoHP" accept="image/*" class="hidden">
+
+                <div class="foto-option">
+                  <label for="kameraHP" class="foto-button kamera-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Kamera</span>
+                  </label>
+
+                  <label for="fotoHP" class="foto-button file-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Galeri</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="fotoPreview" class="foto-preview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <p>Preview foto unit akan tampil di sini</p>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-button submit-button">Simpan HP</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================
+           HALAMAN 4: EDIT DATA HP
+      ================================= -->
+      <section id="edit" class="page">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>Edit Data &amp; Biaya HP</h2>
+            <p>Perbarui informasi unit, ganti foto, atau sesuaikan rincian biaya</p>
+          </div>
+
+          <form id="formEditHP">
+            <input type="hidden" id="editIdHP">
+
+            <div class="form-group">
+              <label>Foto Unit</label>
+              <div class="edit-photo-row">
+                <div class="edit-photo-thumb">
+                  <img id="editFotoImg" src="" alt="Foto Unit HP">
+                </div>
+
+                <div class="edit-photo-actions">
+                  <input type="file" id="editKameraHP" accept="image/*" capture="environment" class="hidden">
+                  <input type="file" id="editFotoHP" accept="image/*" class="hidden">
+
+                  <label for="editKameraHP" class="mini-photo-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Kamera Baru</span>
+                  </label>
+
+                  <label for="editFotoHP" class="mini-photo-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Ganti File</span>
+                  </label>
+
+                  <p id="editFotoStatus" class="edit-photo-hint">Menggunakan foto tersimpan saat ini</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="editNamaHP">Nama / Seri HP</label>
+              <input type="text" id="editNamaHP" required>
+            </div>
+
+            <div class="form-group">
+              <label for="editHargaBeli">Harga Beli Unit</label>
+              <div class="currency-input-wrap">
+                <span class="currency-prefix">Rp</span>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  id="editHargaBeli"
+                  class="rupiah-input"
+                  placeholder="0"
+                  autocomplete="off"
+                  required
+                >
+              </div>
+              <div class="quick-chips" data-target="editHargaBeli">
+                <button type="button" data-add="100000">+100 rb</button>
+                <button type="button" data-add="500000">+500 rb</button>
+                <button type="button" data-add="1000000">+1 jt</button>
+                <button type="button" data-reset="true" class="chip-reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="editBiayaReparasi">Biaya Reparasi</label>
+                <div class="currency-input-wrap">
+                  <span class="currency-prefix">Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="editBiayaReparasi"
+                    class="rupiah-input"
+                    placeholder="0"
+                    autocomplete="off"
+                  >
+                </div>
+                <div class="quick-chips" data-target="editBiayaReparasi">
+                  <button type="button" data-add="50000">+50 rb</button>
+                  <button type="button" data-add="100000">+100 rb</button>
+                  <button type="button" data-add="250000">+250 rb</button>
+                  <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="editBiayaLain">Biaya Lain-lain</label>
+                <div class="currency-input-wrap">
+                  <span class="currency-prefix">Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="editBiayaLain"
+                    class="rupiah-input"
+                    placeholder="0"
+                    autocomplete="off"
+                  >
+                </div>
+                <div class="quick-chips" data-target="editBiayaLain">
+                  <button type="button" data-add="25000">+25 rb</button>
+                  <button type="button" data-add="50000">+50 rb</button>
+                  <button type="button" data-add="100000">+100 rb</button>
+                  <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hpp-box">
+              <span>Total HPP Terbaru</span>
+              <strong id="editTotalHPP">Rp0</strong>
+            </div>
+
+            <button type="submit" class="primary-button submit-button">Simpan Perubahan</button>
+
+            <div class="edit-bottom-actions">
+              <button type="button" id="batalEdit" class="secondary-button">Batal</button>
+              <button type="button" id="btnHapusHP" class="danger-button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span>Hapus Unit</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =================================
+           HALAMAN 5: HISTORY PENJUALAN
+      ================================= -->
+      <section id="history" class="page">
+        <div class="page-action">
+          <div>
+            <h2>History Penjualan</h2>
+            <p>Daftar unit HP yang sudah terjual beserta selisih keuntungannya</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchHistory" class="search-input" placeholder="Cari riwayat penjualan HP...">
+          </div>
+
+          <select id="sortHistory" class="sort-select">
+            <option value="terbaru">Terjual: Terbaru</option>
+            <option value="terlama">Terjual: Terlama</option>
+            <option value="untung_tinggi">Keuntungan: Tertinggi</option>
+            <option value="untung_rendah">Keuntungan: Terendah</option>
+          </select>
+        </div>
+
+        <div id="historyContainer" class="product-grid"></div>
+      </section>
+
+      <!-- =================================
+           HALAMAN 6: REKAP BULANAN
+      ================================= -->
+      <section id="rekap" class="page">
+        <div class="page-action">
+          <div>
+            <h2>Rekap Keuangan Bulanan</h2>
+            <p>Filter berdasarkan bulan atau salin ringkasan laporan ke WhatsApp</p>
+          </div>
+
+          <div class="rekap-controls">
+            <div class="filter-bulan">
+              <label for="pilihBulan">Bulan:</label>
+              <input type="month" id="pilihBulan">
+            </div>
+
+            <button type="button" id="btnSalinRekap" class="copy-rekap-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Salin Rekap WA</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rekap-grid">
+          <div class="rekap-card">
+            <span class="rekap-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </span>
+            <div>
+              <p>Keuntungan Bersih</p>
+              <h2 id="rekapKeuntungan">Rp0</h2>
+            </div>
+          </div>
+
+          <div class="rekap-card">
+            <span class="rekap-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </span>
+            <div>
+              <p>Unit Terjual</p>
+              <h2 id="rekapJumlahHP">0 Unit</h2>
+            </div>
+          </div>
+
+          <div class="rekap-card">
+            <span class="rekap-icon azure">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </span>
+            <div>
+              <p>Total Omzet</p>
+              <h2 id="rekapOmzet">Rp0</h2>
+            </div>
+          </div>
+
+          <div class="rekap-card">
+            <span class="rekap-icon slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </span>
+            <div>
+              <p>Total HPP</p>
+              <h2 id="rekapHPP">Rp0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="rekap-table-card">
+          <div class="table-header">
+            <div>
+              <h2>Detail Penjualan</h2>
+              <p id="judulBulanRekap">Data penjualan bulan ini</p>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Nama HP</th>
+                  <th>Total HPP</th>
+                  <th>Harga Jual</th>
+                  <th>Keuntungan</th>
+                </tr>
+              </thead>
+
+              <tbody id="rekapTableBody">
+                <tr>
+                  <td colspan="5" class="table-empty">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =================================
+       MODAL TANDAI TERJUAL (REAL-TIME PROFIT)
+  ================================= -->
+  <div id="modalJual" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalJualTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalJualTitle">Tandai Unit Terjual</h3>
+        <button type="button" id="btnCloseModalJual" class="modal-close-x" aria-label="Tutup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-unit-summary">
+        <strong id="jualNamaHP">-</strong>
+        <div>
+          <span>Total Modal (HPP)</span>
+          <strong id="jualTotalHPP">Rp0</strong>
+        </div>
+      </div>
+
+      <form id="formModalJual">
+        <div class="form-group">
+          <label for="jualHargaInput">Harga Jual Deal</label>
+          <div class="currency-input-wrap">
+            <span class="currency-prefix">Rp</span>
+            <input
+              type="text"
+              inputmode="numeric"
+              id="jualHargaInput"
+              class="rupiah-input"
+              placeholder="0"
+              autocomplete="off"
+              required
+            >
+          </div>
+          <div class="quick-chips" data-target="jualHargaInput">
+            <button type="button" data-add="100000">+100 rb</button>
+            <button type="button" data-add="250000">+250 rb</button>
+            <button type="button" data-add="500000">+500 rb</button>
+            <button type="button" data-add="1000000">+1 jt</button>
+          </div>
+        </div>
+
+        <div id="jualPreviewBox" class="jual-profit-preview neutral">
+          <div>
+            <span id="jualEstimasiLabel">Estimasi Laba / Rugi</span>
+            <strong id="jualEstimasiNominal">Rp0</strong>
+          </div>
+          <span id="jualMarginBadge" class="margin-badge">0%</span>
+        </div>
+
+        <div class="modal-footer-btns">
+          <button type="button" id="btnBatalJual" class="secondary-button">Batal</button>
+          <button type="submit" id="btnKonfirmasiJual" class="primary-button">
+            Konfirmasi Terjual
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================
+       MODAL LIGHTBOX FOTO UNIT
+  ================================= -->
+  <div id="modalLightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true">
+    <button type="button" id="btnCloseLightbox" class="lightbox-close" aria-label="Tutup pratinjau">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Foto Unit HP">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- =================================
+       MODAL KONFIRMASI AKSI
+  ================================= -->
+  <div id="modalKonfirmasi" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-confirm-box">
+      <h3 id="konfirmasiJudul">Konfirmasi</h3>
+      <p id="konfirmasiPesan"></p>
+      <div class="modal-footer-btns">
+        <button type="button" id="btnBatalKonfirmasi" class="secondary-button">Batal</button>
+        <button type="button" id="btnYaKonfirmasi" class="primary-button">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
