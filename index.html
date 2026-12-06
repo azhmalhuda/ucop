@@ -322,120 +322,143 @@
           </div>
 
           <form id="formTambahHP">
-            <div class="form-group">
-              <label for="namaHP">Nama / Seri HP</label>
-              <input
-                type="text"
-                id="namaHP"
-                placeholder="Contoh: iPhone 13 Pro 128GB Sierra Blue"
-                required
-              >
-            </div>
+            <!-- BLOK 1: IDENTITAS UNIT -->
+            <div class="form-section-block">
+              <div class="section-step-title">
+                <span class="section-step-num">1</span>
+                <span>Identitas Unit</span>
+              </div>
 
-            <div class="form-group">
-              <label for="hargaBeli">Harga Beli Unit</label>
-              <div class="currency-input-wrap">
-                <span class="currency-prefix">Rp</span>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="namaHP">Nama / Seri HP</label>
                 <input
                   type="text"
-                  inputmode="numeric"
-                  id="hargaBeli"
-                  class="rupiah-input"
-                  placeholder="0"
-                  autocomplete="off"
+                  id="namaHP"
+                  placeholder="Contoh: iPhone 13 Pro 128GB Sierra Blue"
                   required
                 >
               </div>
-              <div class="quick-chips" data-target="hargaBeli">
-                <button type="button" data-add="100000">+100 rb</button>
-                <button type="button" data-add="500000">+500 rb</button>
-                <button type="button" data-add="1000000">+1 jt</button>
-                <button type="button" data-add="5000000">+5 jt</button>
-                <button type="button" data-reset="true" class="chip-reset">Reset</button>
-              </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="biayaReparasi">Biaya Reparasi (Opsional)</label>
+            <!-- BLOK 2: RINCIAN MODAL & HPP -->
+            <div class="form-section-block">
+              <div class="section-step-title">
+                <span class="section-step-num">2</span>
+                <span>Rincian Modal</span>
+              </div>
+
+              <div class="form-group primary-price-input">
+                <label for="hargaBeli">Harga Beli Unit</label>
                 <div class="currency-input-wrap">
                   <span class="currency-prefix">Rp</span>
                   <input
                     type="text"
                     inputmode="numeric"
-                    id="biayaReparasi"
+                    id="hargaBeli"
                     class="rupiah-input"
                     placeholder="0"
                     autocomplete="off"
+                    required
                   >
                 </div>
-                <div class="quick-chips" data-target="biayaReparasi">
-                  <button type="button" data-add="50000">+50 rb</button>
+                <div class="quick-chips" data-target="hargaBeli">
                   <button type="button" data-add="100000">+100 rb</button>
-                  <button type="button" data-add="250000">+250 rb</button>
+                  <button type="button" data-add="500000">+500 rb</button>
+                  <button type="button" data-add="1000000">+1 jt</button>
+                  <button type="button" data-add="5000000">+5 jt</button>
                   <button type="button" data-reset="true" class="chip-reset">Reset</button>
                 </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="biayaReparasi">Biaya Reparasi <small style="color:var(--text-muted);font-weight:normal;">(Opsional)</small></label>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix">Rp</span>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      id="biayaReparasi"
+                      class="rupiah-input"
+                      placeholder="0"
+                      autocomplete="off"
+                    >
+                  </div>
+                  <div class="quick-chips" data-target="biayaReparasi">
+                    <button type="button" data-add="50000">+50 rb</button>
+                    <button type="button" data-add="100000">+100 rb</button>
+                    <button type="button" data-add="250000">+250 rb</button>
+                    <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="biayaLain">Biaya Lain-lain <small style="color:var(--text-muted);font-weight:normal;">(Opsional)</small></label>
+                  <div class="currency-input-wrap">
+                    <span class="currency-prefix">Rp</span>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      id="biayaLain"
+                      class="rupiah-input"
+                      placeholder="0"
+                      autocomplete="off"
+                    >
+                  </div>
+                  <div class="quick-chips" data-target="biayaLain">
+                    <button type="button" data-add="25000">+25 rb</button>
+                    <button type="button" data-add="50000">+50 rb</button>
+                    <button type="button" data-add="100000">+100 rb</button>
+                    <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hpp-box" style="margin-bottom: 0;">
+                <span>Estimasi Total HPP</span>
+                <strong id="totalHPP">Rp0</strong>
+              </div>
+            </div>
+
+            <!-- BLOK 3: DOKUMENTASI FOTO -->
+            <div class="form-section-block">
+              <div class="section-step-title">
+                <span class="section-step-num">3</span>
+                <span>Dokumentasi Foto</span>
               </div>
 
               <div class="form-group">
-                <label for="biayaLain">Biaya Lain-lain (Opsional)</label>
-                <div class="currency-input-wrap">
-                  <span class="currency-prefix">Rp</span>
-                  <input
-                    type="text"
-                    inputmode="numeric"
-                    id="biayaLain"
-                    class="rupiah-input"
-                    placeholder="0"
-                    autocomplete="off"
-                  >
-                </div>
-                <div class="quick-chips" data-target="biayaLain">
-                  <button type="button" data-add="25000">+25 rb</button>
-                  <button type="button" data-add="50000">+50 rb</button>
-                  <button type="button" data-add="100000">+100 rb</button>
-                  <button type="button" data-reset="true" class="chip-reset">Reset</button>
+                <input type="file" id="kameraHP" accept="image/*" capture="environment" class="hidden">
+                <input type="file" id="fotoHP" accept="image/*" class="hidden">
+
+                <div class="foto-option">
+                  <label for="kameraHP" class="foto-button kamera-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>Kamera</span>
+                  </label>
+
+                  <label for="fotoHP" class="foto-button file-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>Galeri</span>
+                  </label>
                 </div>
               </div>
-            </div>
 
-            <div class="hpp-box">
-              <span>Estimasi Total HPP</span>
-              <strong id="totalHPP">Rp0</strong>
-            </div>
-
-            <div class="form-group">
-              <label>Foto Unit HP</label>
-              <input type="file" id="kameraHP" accept="image/*" capture="environment" class="hidden">
-              <input type="file" id="fotoHP" accept="image/*" class="hidden">
-
-              <div class="foto-option">
-                <label for="kameraHP" class="foto-button kamera-button">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                    <circle cx="12" cy="13" r="4"></circle>
-                  </svg>
-                  <span>Ambil dari Kamera</span>
-                </label>
-
-                <label for="fotoHP" class="foto-button file-button">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                  <span>Pilih dari Galeri</span>
-                </label>
+              <div id="fotoPreview" class="foto-preview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <p>Preview foto unit akan tampil di sini</p>
               </div>
-            </div>
-
-            <div id="fotoPreview" class="foto-preview">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-              <p>Preview foto unit akan tampil di sini</p>
             </div>
 
             <button type="submit" class="primary-button submit-button">Simpan HP</button>
